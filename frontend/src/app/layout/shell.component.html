@@ -1,0 +1,137 @@
+<!-- Fondo oscuro del menú en móvil -->
+@if (sidebarOpen()) {
+  <div class="fixed inset-0 z-40 bg-slate-900/30 md:hidden" (click)="sidebarOpen.set(false)"></div>
+}
+
+<!-- ── SIDEBAR ── -->
+<aside
+  class="fixed bottom-2 left-2 top-2 z-50 flex w-[300px] flex-col rounded-xl border border-gray-200 transition-transform duration-300 ease-in-out"
+  [style.transform]="sidebarOpen() ? null : 'translateX(-110%)'"
+  style="background: #f9fafb; box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;">
+
+  <div class="flex h-[62px] flex-shrink-0 items-center justify-between border-b border-gray-200 px-4">
+    <a routerLink="/" class="flex items-center gap-2.5">
+      <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-blue-200 bg-blue-50 p-1">
+        <img src="img/logo.svg" alt="Logo">
+      </div>
+      <span class="text-[14px] font-bold text-black">Olimpiadas Escolares</span>
+    </a>
+    <button class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 md:hidden" (click)="sidebarOpen.set(false)">
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </button>
+  </div>
+
+  <nav class="custom-scrollbar flex-1 overflow-y-auto px-2 py-3">
+    <p class="px-3 pb-1.5 text-xs font-normal text-gray-400">Home</p>
+    <a routerLink="/" routerLinkActive="bg-gray-200/80 text-gray-900" [routerLinkActiveOptions]="{ exact: true }"
+      class="mb-0.5 flex items-center gap-2 rounded-lg px-2 py-2 text-gray-600 transition-all duration-100 hover:bg-gray-200/50 hover:text-gray-900">
+      <span class="material-symbols-outlined flex-shrink-0 text-[19px]">grid_view</span>
+      <span class="text-[13.5px] font-medium">Dashboard</span>
+    </a>
+
+    @if (menu().length) {
+      <p class="px-3 pb-1.5 pt-4 text-xs font-normal text-slate-500">Módulos</p>
+    }
+
+    @for (node of menu(); track node.codmodule) {
+      @if (node.children?.length && !node.route) {
+        <button type="button" (click)="toggleGroup(node)"
+          class="mb-0.5 flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-left transition-all duration-100"
+          [class]="groupActive(node) ? 'bg-gray-200/80 text-gray-900' : 'text-gray-800 hover:bg-gray-200/30 hover:text-gray-900'">
+          <span class="material-symbols-outlined flex-shrink-0 text-[19px]">{{ node.icon }}</span>
+          <span class="flex-1 text-[13.5px] font-normal">{{ node.name }}</span>
+          <span class="material-symbols-outlined flex-shrink-0 text-[16px] text-gray-400 transition-transform duration-200"
+            [class.-rotate-90]="openGroup() !== node.codmodule">expand_more</span>
+        </button>
+
+        @if (openGroup() === node.codmodule) {
+          <div class="mb-0.5 overflow-hidden" style="padding-left: 28px;">
+            @for (child of node.children; track child.codmodule) {
+              <a [routerLink]="child.path"
+                class="mb-0.5 flex items-center gap-2 rounded-lg px-2 py-[7px] transition-all duration-100"
+                [class]="isActive(child) ? 'bg-gray-200/50 text-gray-900' : 'text-gray-500 hover:bg-gray-200/50 hover:text-gray-900'">
+                <span class="h-1 w-1 flex-shrink-0 rounded-full" [class]="isActive(child) ? 'bg-blue-500' : 'bg-gray-300'"></span>
+                <span class="text-[13px] font-normal">{{ child.name }}</span>
+              </a>
+            }
+          </div>
+        }
+      } @else if (node.path) {
+        <a [routerLink]="node.path"
+          class="mb-0.5 flex items-center gap-2 rounded-lg px-2 py-2 transition-all duration-100"
+          [class]="isActive(node) ? 'bg-gray-200/80 text-gray-900' : 'text-gray-800 hover:bg-gray-200/30 hover:text-gray-900'">
+          <span class="material-symbols-outlined flex-shrink-0 text-[19px]">{{ node.icon }}</span>
+          <span class="text-[13.5px] font-normal">{{ node.name }}</span>
+        </a>
+      }
+    }
+  </nav>
+
+  <!-- ── Usuario ── -->
+  <div class="relative flex-shrink-0 border-t border-gray-200 px-2 py-2">
+    @if (userMenuOpen()) {
+      <div class="absolute bottom-full left-2 right-2 mb-1 overflow-hidden rounded-xl border border-gray-200 bg-white"
+        style="box-shadow: 0 -4px 24px rgba(0,0,0,0.08);">
+        <div class="border-b border-gray-100 px-4 py-3">
+          <p class="text-[13.5px] font-bold leading-none text-gray-800">{{ auth.fullName() }}</p>
+          <p class="mt-1 truncate text-[11.5px] leading-none text-gray-400">{{ auth.user()?.person?.email ?? '@' + auth.user()?.username }}</p>
+        </div>
+        <div class="py-1">
+          <a routerLink="/password" class="flex items-center px-4 py-2.5 text-[13.5px] text-gray-600 transition-all hover:bg-gray-50 hover:text-gray-900">Cambiar contraseña</a>
+        </div>
+        <div class="border-t border-gray-100 py-1">
+          <button (click)="logout()" class="flex w-full items-center px-4 py-2.5 text-[13.5px] text-gray-600 transition-all hover:bg-gray-50 hover:text-gray-900">Cerrar sesión</button>
+        </div>
+      </div>
+    }
+
+    <button (click)="userMenuOpen.set(!userMenuOpen())" class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 transition-all hover:bg-gray-100">
+      <div class="h-10 w-10 flex-shrink-0 overflow-hidden rounded-full border border-gray-200 bg-gray-200">
+        <img [src]="auth.user()?.person?.photo_url ?? 'img/person.webp'" (error)="onImgError($event)" class="h-full w-full object-cover" alt="">
+      </div>
+      <div class="min-w-0 flex-1 text-left">
+        <p class="truncate text-sm font-semibold leading-none text-black">{{ auth.user()?.person?.firstname ?? auth.user()?.username }}</p>
+        <p class="mt-0.5 truncate text-xs leading-none text-gray-500">{{ auth.user()?.profile?.name_large ?? '-' }}</p>
+      </div>
+      <span class="material-symbols-outlined flex-shrink-0 text-[16px] text-gray-400">unfold_more</span>
+    </button>
+    <p class="mb-1.5 text-center text-[10.5px] text-gray-400">Version v2.0.0</p>
+  </div>
+</aside>
+
+<!-- ── CONTENIDO ── -->
+<main class="min-h-screen transition-all duration-300 ease-in-out" [class.with-sidebar]="sidebarOpen()">
+  <nav class="sticky top-0 z-30 mx-0 mt-0 flex h-[60px] items-center justify-between rounded-none border-b border-gray-100 bg-white px-4 md:mx-6 md:mt-2.5 md:rounded-xl md:border md:px-3">
+    <div class="flex items-center gap-3">
+      <button class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-800 transition-all hover:bg-gray-100 active:scale-95" (click)="sidebarOpen.set(!sidebarOpen())">
+        <span class="material-symbols-outlined text-[22px]">dock_to_right</span>
+      </button>
+      <div class="hidden h-4 w-px bg-gray-200 md:block"></div>
+      <span class="text-sm font-normal text-gray-500">{{ title() }}</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden items-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50 text-[12px] font-medium text-gray-500 md:flex">
+        <div class="flex items-center gap-1.5 border-r border-gray-200 px-3 py-1.5 text-gray-800">
+          <span class="material-symbols-outlined text-sm text-gray-400">schedule</span>
+          <span>Servidor:</span>
+          <span class="font-semibold tabular-nums">{{ clock() }}</span>
+        </div>
+        <div class="px-3 py-1.5 text-gray-800">{{ auth.timezone() }}</div>
+      </div>
+
+      <div class="flex items-center gap-1.5 md:hidden">
+        <div class="h-10 w-10 flex-shrink-0 overflow-hidden rounded-full border border-gray-200">
+          <img [src]="auth.user()?.person?.photo_url ?? 'img/person.webp'" (error)="onImgError($event)" class="h-full w-full object-cover" alt="">
+        </div>
+        <button (click)="logout()" class="flex h-10 w-10 items-center justify-center rounded-full text-red-600 transition-all hover:bg-red-50 active:scale-95" title="Cerrar sesión">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mb-16 p-4 md:mb-0 md:px-6 md:py-5">
+    <router-outlet />
+  </div>
+</main>

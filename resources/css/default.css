@@ -1,0 +1,36 @@
+body {
+    -webkit-font-smoothing: antialiased;
+    font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    line-height: 1.25 !important;
+    background-color: #f5f7fb !important;
+    /* background-color: #ffffff !important; */
+}
+
+.table-loading {
+    min-height: 220px;
+}
+
+.swipe-card {
+    touch-action: pan-y;
+}
+
+.card-content {
+    will-change: transform;
+}
+/* ============================================================
+   iOS: evitar el auto-zoom al enfocar campos de formulario.
+   Safari hace zoom cuando el campo enfocado tiene fuente < 16px,
+   así que en dispositivos táctiles forzamos 16px en todos los
+   controles (inputs, selects, textareas y Tom Select).
+============================================================ */
+@media (hover: none) and (pointer: coarse) {
+    input,
+    select,
+    textarea,
+    .ts-control,
+    .ts-control input,
+    .ts-dropdown,
+    .ts-dropdown .option {
+        font-size: 16px !important;
+    }
+}

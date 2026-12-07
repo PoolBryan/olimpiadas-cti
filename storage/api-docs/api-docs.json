@@ -1,0 +1,516 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Pública - Olimpiadas CTI",
+        "description": "API para consultar resultados de las Olimpiadas CTI. Requiere API Key en el header X-API-KEY.",
+        "contact": {
+            "email": "soyljhrdevs@gmail.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "Servidor principal"
+        },
+        {
+            "url": "/api"
+        }
+    ],
+    "paths": {
+        "/public/periods": {
+            "get": {
+                "tags": [
+                    "Períodos"
+                ],
+                "summary": "Lista de períodos académicos",
+                "description": "Devuelve todos los períodos para poblar el dropdown 'Periodo Académico'.",
+                "operationId": "4461da28cb32d8bd456dc96967ce5d2e",
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "codperiod": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "example": "2026-1"
+                                                    },
+                                                    "is_active": {
+                                                        "type": "boolean",
+                                                        "example": true
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "API Key inválida o ausente"
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ]
+            }
+        },
+        "/public/filters": {
+            "get": {
+                "tags": [
+                    "Filtros"
+                ],
+                "summary": "Datos para los selectores del formulario",
+                "description": "Devuelve niveles educativos, olimpiadas, colegios, grados y secciones. Si se pasa codperiod, los resultados se filtran a ese período.",
+                "operationId": "464e64356fe2dadc96cc75a0a5e3332c",
+                "parameters": [
+                    {
+                        "name": "codperiod",
+                        "in": "query",
+                        "description": "ID del período académico",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "levels": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "codlevel": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "name_large": {
+                                                                "type": "string",
+                                                                "example": "Secundaria"
+                                                            },
+                                                            "name_short": {
+                                                                "type": "string",
+                                                                "example": "SEC"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "olympics": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "codolympic": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "name": {
+                                                                "type": "string",
+                                                                "example": "Olimpiada Matemática 2026"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "schools": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "codschool": {
+                                                                "type": "integer",
+                                                                "example": 3
+                                                            },
+                                                            "name": {
+                                                                "type": "string",
+                                                                "example": "I.E. Los Próceres"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "grades": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "codgrade": {
+                                                                "type": "integer",
+                                                                "example": 5
+                                                            },
+                                                            "codlevel": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "name_large": {
+                                                                "type": "string",
+                                                                "example": "5to Grado"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "sections": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "codsection": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "name_large": {
+                                                                "type": "string",
+                                                                "example": "A"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "API Key inválida o ausente"
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ]
+            }
+        },
+        "/public/results": {
+            "get": {
+                "tags": [
+                    "Resultados"
+                ],
+                "summary": "Listado paginado de resultados",
+                "description": "Devuelve los resultados de las olimpiadas con filtros opcionales y paginación. El DNI siempre se devuelve enmascarado (ej: 7283****).",
+                "operationId": "0516747281761c76166daff8c489e5d7",
+                "parameters": [
+                    {
+                        "name": "codperiod",
+                        "in": "query",
+                        "description": "Filtrar por período académico",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "codolympic",
+                        "in": "query",
+                        "description": "Filtrar por olimpiada",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "codschool",
+                        "in": "query",
+                        "description": "Filtrar por colegio",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3
+                        }
+                    },
+                    {
+                        "name": "codlevel",
+                        "in": "query",
+                        "description": "Filtrar por nivel educativo",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "codgrade",
+                        "in": "query",
+                        "description": "Filtrar por grado",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    },
+                    {
+                        "name": "codsection",
+                        "in": "query",
+                        "description": "Filtrar por sección",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "keyword",
+                        "in": "query",
+                        "description": "Buscar por nombre o DNI",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Alvarez"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Número de página",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Resultados por página (máximo 100)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ResultItem"
+                                            }
+                                        },
+                                        "pagination": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 120
+                                                },
+                                                "per_page": {
+                                                    "type": "integer",
+                                                    "example": 20
+                                                },
+                                                "current_page": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "last_page": {
+                                                    "type": "integer",
+                                                    "example": 6
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "API Key inválida o ausente"
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ]
+            }
+        },
+        "/public/results/search": {
+            "get": {
+                "tags": [
+                    "Resultados"
+                ],
+                "summary": "Buscar resultados por DNI exacto",
+                "description": "Devuelve todos los resultados históricos de un estudiante buscando por su DNI exacto.",
+                "operationId": "searchResultsByDni",
+                "parameters": [
+                    {
+                        "name": "dni",
+                        "in": "query",
+                        "description": "DNI exacto del estudiante (8 dígitos)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "72839145"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Estudiante encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ResultItem"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No se encontraron resultados para ese DNI"
+                    },
+                    "422": {
+                        "description": "El parámetro dni es requerido"
+                    },
+                    "401": {
+                        "description": "API Key inválida o ausente"
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ResultItem": {
+                "properties": {
+                    "position": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "score": {
+                        "type": "number",
+                        "example": 98.5
+                    },
+                    "type_scholarship": {
+                        "description": "SB=Semi Beca, BC=Beca Completa, BM=Beca Media",
+                        "type": "string",
+                        "enum": [
+                            "SB",
+                            "BC",
+                            "BM"
+                        ],
+                        "example": "BC"
+                    },
+                    "student": {
+                        "properties": {
+                            "dni": {
+                                "type": "string",
+                                "example": "7283****"
+                            },
+                            "fullname": {
+                                "type": "string",
+                                "example": "Alvarez Rojas, Mariana"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "olympic": {
+                        "type": "string",
+                        "example": "Olimpiada Matemática 2026"
+                    },
+                    "period": {
+                        "type": "string",
+                        "example": "2026-1"
+                    },
+                    "school": {
+                        "type": "string",
+                        "example": "I.E. Los Próceres"
+                    },
+                    "grade": {
+                        "type": "string",
+                        "example": "5to Grado"
+                    },
+                    "section": {
+                        "type": "string",
+                        "example": "A"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "description": "API Key requerida para todos los endpoints públicos",
+                "name": "X-API-KEY",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Períodos",
+            "description": "Períodos académicos disponibles"
+        },
+        {
+            "name": "Filtros",
+            "description": "Datos para poblar los selectores del formulario"
+        },
+        {
+            "name": "Resultados",
+            "description": "Consulta de resultados de olimpiadas"
+        }
+    ]
+}
